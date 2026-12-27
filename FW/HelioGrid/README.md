@@ -147,7 +147,7 @@ module faults into `status.faultFlags` every loop.
 
 Host unit tests, FW-PC link tests, a firmware-in-the-loop simulator and a PID
 simulation are in `../../Simulator_and_Tests`; run
-`../../Simulator_and_Tests/run_all_tests.ps1`. See `../../TEST_PLAN.md` and
+`../../Simulator_and_Tests/run_all_tests.ps1`. See
 `../../HARDWARE_INTEGRATION_PLAN.md`.
 
 ## Remaining TODO
@@ -157,4 +157,3 @@ simulation are in `../../Simulator_and_Tests`; run
 - Detect INA219 power-on reset (lost calibration) if seen in tests.
 - Display: retry init after repeated I2C failures.
 - Optional: charger status signals, more PC commands.
-- See `../../REMAINING_TASKS.md` for the full list.
