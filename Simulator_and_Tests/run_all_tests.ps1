@@ -23,7 +23,7 @@ param([switch]$SkipFirmwareBuild)
 $ErrorActionPreference = "Continue"
 $Here = $PSScriptRoot
 $Root = Split-Path $Here -Parent
-$FwDir = Join-Path $Root "FW\HelioGrid"
+$FwDir = Join-Path $Root "FW\Smart_Solar_Panel"
 $SwDir = Join-Path $Root "SW"
 Set-Location $Here
 
@@ -105,14 +105,14 @@ if ($SkipFirmwareBuild) {
         Add-Result "1 FW compile (Uno)" "BLOCKED" "arduino-builder not found (install Arduino IDE 1.8.x)"
     } else {
         # arduino-builder cannot handle the Hebrew project path: copy the sketch.
-        $sk = Join-Path $Work "sketch\HelioGrid"
+        $sk = Join-Path $Work "sketch\Smart_Solar_Panel"
         Remove-Item -Recurse -Force (Join-Path $Work "sketch"), (Join-Path $Work "fwbuild"), (Join-Path $Work "fwbuild_neg") -ErrorAction SilentlyContinue
         New-Item -ItemType Directory -Force $sk, (Join-Path $Work "fwbuild"), (Join-Path $Work "fwbuild_neg") | Out-Null
         Copy-Item (Join-Path $FwDir "*.h"), (Join-Path $FwDir "*.cpp"), (Join-Path $FwDir "*.ino") $sk
         $common = @("-compile", "-hardware", "$tc\hardware", "-tools", "$tc\tools-builder",
                     "-tools", "$tc\hardware\tools\avr", "-built-in-libraries", "$tc\libraries",
                     "-fqbn", "arduino:avr:uno", "-warnings", "all")
-        $out = & (Join-Path $tc "arduino-builder.exe") @common -build-path (Join-Path $Work "fwbuild") (Join-Path $sk "HelioGrid.ino") 2>&1 | ForEach-Object { "$_" }
+        $out = & (Join-Path $tc "arduino-builder.exe") @common -build-path (Join-Path $Work "fwbuild") (Join-Path $sk "Smart_Solar_Panel.ino") 2>&1 | ForEach-Object { "$_" }
         $code = $LASTEXITCODE
         $out | Where-Object { $_ -match "warning|error|Sketch uses|Global variables" } | ForEach-Object { Write-Log $_ }
         $warn = @($out | Where-Object { $_ -match "warning:" }).Count
@@ -121,7 +121,7 @@ if ($SkipFirmwareBuild) {
         else { Add-Result "1 FW compile (Uno)" "FAIL" "exit code $code" }
 
         # Negative test: the test-only override must NOT compile for the Uno.
-        $neg = & (Join-Path $tc "arduino-builder.exe") @common -build-path (Join-Path $Work "fwbuild_neg") -prefs "compiler.cpp.extra_flags=-DHG_TEST_ONLY_FORCE_HARDWARE_ACCESS" (Join-Path $sk "HelioGrid.ino") 2>&1 | ForEach-Object { "$_" }
+        $neg = & (Join-Path $tc "arduino-builder.exe") @common -build-path (Join-Path $Work "fwbuild_neg") -prefs "compiler.cpp.extra_flags=-DHG_TEST_ONLY_FORCE_HARDWARE_ACCESS" (Join-Path $sk "Smart_Solar_Panel.ino") 2>&1 | ForEach-Object { "$_" }
         if ($LASTEXITCODE -ne 0 -and ($neg -match "for PC unit tests only")) {
             Add-Result "1b Test override blocked on Uno" "PASS" "#error stops the build as intended"
         } else {
@@ -136,7 +136,7 @@ $strict = @("-std=gnu++11", "-fsyntax-only", "-Wall", "-Wextra", "-Wpedantic", "
             "-Wconversion", "-Wsign-conversion", "-Wcast-qual", "-Wold-style-cast", "-Wuseless-cast",
             "-Imocks", "-I$FwDir")
 $wout = & g++ @strict @FwSources 2>&1 | ForEach-Object { "$_" }
-$wlines = @($wout | Where-Object { $_ -match "HelioGrid[\\/][A-Za-z]+\.(cpp|h):\d+:\d+: warning" })
+$wlines = @($wout | Where-Object { $_ -match "Smart_Solar_Panel[\\/][A-Za-z]+\.(cpp|h):\d+:\d+: warning" })
 $wlines | ForEach-Object { Write-Log $_ }
 Add-Result "2 FW strict warnings" "INFO" "$($wlines.Count) warnings with -Wconversion/-Wsign-conversion/-Wold-style-cast (see log)"
 

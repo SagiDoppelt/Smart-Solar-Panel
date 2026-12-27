@@ -13,7 +13,7 @@ program shows, records and analyses the data.
 
 | Folder | What |
 |---|---|
-| `FW/HelioGrid/` | firmware sketch, see [FW/HelioGrid/README.md](FW/HelioGrid/README.md) |
+| `FW/Smart_Solar_Panel/` | firmware sketch, see [FW/Smart_Solar_Panel/README.md](FW/Smart_Solar_Panel/README.md) |
 | `SW/` | PC software, see [SW/README.md](SW/README.md) |
 | `Simulator_and_Tests/` | mocks, firmware unit tests, FW-PC link tests, simulator, PID simulation, test script |
 
@@ -119,7 +119,7 @@ last valid data. More detail:
 
 ## Build
 
-Firmware: open `FW/HelioGrid/HelioGrid.ino` in the Arduino IDE, board
+Firmware: open `FW/Smart_Solar_Panel/Smart_Solar_Panel.ino` in the Arduino IDE, board
 **Arduino Uno**, Upload. Serial Monitor 115200 baud, Newline.
 
 PC software (MSYS2 UCRT64 gcc), from **PowerShell** in `SW`:

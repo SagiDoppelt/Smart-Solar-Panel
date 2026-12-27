@@ -1,5 +1,5 @@
 /**
- * @file    HelioGrid.ino
+ * @file    Smart_Solar_Panel.ino
  * @brief   HelioGrid: smart solar tracking and energy management.
  *          Main sketch: owns the shared state, the module instances and
  *          the cooperative scheduler.

@@ -6,7 +6,7 @@
  * no "magic number" is hidden inside a .c file.
  *
  * Tags used in this file (same meaning as in the firmware's Config.h):
- *   [FIRMWARE]     copied from the firmware (FW/HelioGrid/Config.h). If the
+ *   [FIRMWARE]     copied from the firmware (FW/Smart_Solar_Panel/Config.h). If the
  *                  firmware value changes, change it here too.
  *   [PROVISIONAL]  a starting value chosen by the PC software. Not measured
  *                  on real hardware yet; adjust after hardware tests.

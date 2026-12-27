@@ -2,7 +2,7 @@
  * @file    fw_sim.cpp
  * @brief   HelioGrid system simulator with the REAL firmware in the loop.
  *
- * This program #includes the unchanged HelioGrid.ino, so the firmware's own
+ * This program #includes the unchanged Smart_Solar_Panel.ino, so the firmware's own
  * setup(), loop(), scheduler, modules, Config.h values and Telemetry code
  * run here exactly as on the Uno (default configuration: sensors in Mock
  * mode, actuators Disabled, HARDWARE_ACCESS_ENABLED = false).
@@ -42,7 +42,7 @@
 #include "Wire.h"
 
 // The real firmware sketch (setup, loop, all module instances, gState).
-#include "../../FW/HelioGrid/HelioGrid.ino"
+#include "../../FW/Smart_Solar_Panel/Smart_Solar_Panel.ino"
 
 static_assert(!Config::HARDWARE_ACCESS_ENABLED,
               "the system simulator must run the production configuration");

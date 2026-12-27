@@ -4,7 +4,7 @@ This is the protocol between the firmware and the PC software, checked by
 compiling the firmware's `Telemetry.cpp` and the PC's `protocol.c` /
 `parser.c` into one test program (`Simulator_and_Tests/fw_sw_link`, LINK-01..08).
 
-Sources of truth: firmware `FW/HelioGrid/Telemetry.cpp`, `FW/HelioGrid/Config.h`;
+Sources of truth: firmware `FW/Smart_Solar_Panel/Telemetry.cpp`, `FW/Smart_Solar_Panel/Config.h`;
 PC `SW/src/protocol.c`, `parser.c`, `include/config.h`.
 `SW/docs/protocol.md` has the PC-side detail (validation, extended format).
 

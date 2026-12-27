@@ -3,7 +3,7 @@
 > The full contract (with test references) is
 > [../../COMMUNICATION_PROTOCOL.md](../../COMMUNICATION_PROTOCOL.md).
 
-This is the contract between the Arduino firmware (`FW/HelioGrid/Telemetry.cpp`)
+This is the contract between the Arduino firmware (`FW/Smart_Solar_Panel/Telemetry.cpp`)
 and the PC software (`protocol.c`, `parser.c`).
 
 ## Physical link

@@ -3,7 +3,7 @@
  * @brief   Simulated Arduino. See simulator.h for the scenario.
  *
  * The firmware constants mirrored here (gains, limits, thresholds, periods)
- * come from FW/HelioGrid/Config.h and are all marked [PROVISIONAL] there.
+ * come from FW/Smart_Solar_Panel/Config.h and are all marked [PROVISIONAL] there.
  */
 #include "simulator.h"
 
@@ -19,7 +19,7 @@
 #define RESTART_AT_S        330.0     /* one simulated Arduino reset        */
 #define CORRUPT_ONE_IN      25u       /* about 1 line in 25 is damaged      */
 
-/* Firmware values (FW/HelioGrid/Config.h) */
+/* Firmware values (FW/Smart_Solar_Panel/Config.h) */
 #define FW_TRACKING_MS      50.0
 #define FW_ENERGY_MS        500.0
 #define FW_KP               0.05

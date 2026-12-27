@@ -1,6 +1,6 @@
 /**
  * @file    test_fw_units.cpp
- * @brief   Unit tests of the REAL firmware modules (FW/HelioGrid/ .cpp files),
+ * @brief   Unit tests of the REAL firmware modules (FW/Smart_Solar_Panel/ .cpp files),
  *          compiled for the PC with g++ against the mocks in ../mocks.
  *
  * Nothing here is a copy of firmware logic: each test drives the firmware
@@ -80,7 +80,7 @@ static std::vector<std::string> splitCsv(const std::string& line) {
   return out;
 }
 
-/// Firmware objects wired exactly like HelioGrid.ino.
+/// Firmware objects wired exactly like Smart_Solar_Panel.ino.
 struct Rig {
   ServoMotor pan{Config::PIN_SERVO_PAN, Config::SERVO_PAN_MIN_DEG, Config::SERVO_PAN_MAX_DEG};
   ServoMotor tilt{Config::PIN_SERVO_TILT, Config::SERVO_TILT_MIN_DEG, Config::SERVO_TILT_MAX_DEG};

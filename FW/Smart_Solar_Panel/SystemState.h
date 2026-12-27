@@ -162,7 +162,7 @@ struct SystemStatus {
 };
 
 // ---------------------------------------------------------------------------
-// Aggregate (exactly one instance, owned by HelioGrid.ino)
+// Aggregate (exactly one instance, owned by Smart_Solar_Panel.ino)
 // ---------------------------------------------------------------------------
 struct SystemState {
   LightState    light;

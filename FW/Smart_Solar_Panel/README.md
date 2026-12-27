@@ -10,7 +10,7 @@ your hardware. Check pins and addresses marked `[VERIFY]` against your wiring.
 
 ## Running it
 
-Open `FW/HelioGrid/HelioGrid.ino` in Arduino IDE, select
+Open `FW/Smart_Solar_Panel/Smart_Solar_Panel.ino` in Arduino IDE, select
 **Tools > Board > Arduino Uno**, upload, then open **Serial Monitor** at
 **115200 baud** with line ending **Newline**.
 
@@ -48,8 +48,8 @@ modules to `Hardware` **one at a time**.
 ## Directory layout
 
 ```
-HelioGrid/
-├── HelioGrid.ino          main sketch: state, instances, setup(), loop()
+Smart_Solar_Panel/
+├── Smart_Solar_Panel.ino  main sketch: state, instances, setup(), loop()
 ├── Config.h               pins, addresses, intervals, modes, tuning values
 ├── SystemState.h          shared data structures
 ├── Scheduler.h/.cpp       PeriodicTask: rollover-safe millis() timer
@@ -138,7 +138,7 @@ SRAM (no 1 KB OLED framebuffer).
 channel (`light.filtered`); the tracker uses the filtered values. A channel
 that reads near 0 for `LDR_FAULT_PERSIST_SAMPLES` samples in a row while
 another LDR is lit is marked stuck in `light.faultMask`, and the tracker then
-holds still. `HelioGrid.ino` collects
+holds still. `Smart_Solar_Panel.ino` collects
 module faults into `status.faultFlags` every loop.
 
 ## Tests without hardware
