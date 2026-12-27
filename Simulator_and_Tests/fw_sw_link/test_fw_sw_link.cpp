@@ -5,7 +5,7 @@
  *
  * Both sides are linked into one program:
  *   firmware C++  (HelioGrid .cpp + mocks)  -> Serial output string
- *   PC software C (HelioGrid_SW/src .c)     -> protocol, parser, app
+ *   PC software C (SW/src .c)     -> protocol, parser, app
  * so a change on either side that breaks the protocol fails here, without
  * an Arduino. The PC headers are wrapped in namespace `sw` because both
  * projects have a type called SystemState.

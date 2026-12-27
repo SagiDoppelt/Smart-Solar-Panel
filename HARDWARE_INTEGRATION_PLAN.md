@@ -50,7 +50,7 @@ a voltage above 5 V.
 | `Servo` | bundled | servos |
 | `Wire` | bundled | I2C |
 | INA219, SSD1306 | **own drivers** in PowerSensors.cpp / Display.cpp | no external library |
-| PC software | MSYS2 UCRT64 gcc, raylib 5.5 (optional GUI) | HelioGrid_SW |
+| PC software | MSYS2 UCRT64 gcc, raylib 5.5 (optional GUI) | SW |
 
 ## 4. Initialisation order (setup())
 

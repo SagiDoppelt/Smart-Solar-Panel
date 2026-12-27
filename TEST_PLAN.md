@@ -14,7 +14,7 @@ powershell -ExecutionPolicy Bypass -File .\Simulator_and_Tests\run_all_tests.ps1
 |---|---|---|---|
 | L0 Build / static | FW compiled for the Uno with the IDE's avr-gcc; SW with gcc; strict warnings; memory | `run_all_tests.ps1` steps 1-3 | no |
 | L1 FW unit | real FW classes, hardware calls replaced by mocks | `Simulator_and_Tests/fw_unit_tests` | no |
-| L1 SW unit | SW modules | `HelioGrid_SW/tests` | no |
+| L1 SW unit | SW modules | `SW/tests` | no |
 | L2 FW-SW link | real FW `Telemetry.cpp` output into real SW parser/pipeline | `Simulator_and_Tests/fw_sw_link` | no |
 | L3 Simulation | real FW `setup()`/`loop()` + plant model, 15 scenarios | `Simulator_and_Tests/fw_sim` | no |
 | L3 SW integration | simulator output through the whole SW pipeline, CLI end-to-end | `Simulator_and_Tests/sw_integration` | no |
@@ -66,7 +66,7 @@ Uno build (step 1) is the only AVR-specific check.
 
 ## L1 Software unit tests
 
-Existing suite (`HelioGrid_SW/tests`, 36 functions) plus `test_transport.c`
+Existing suite (`SW/tests`, 36 functions) plus `test_transport.c`
 (5 new functions). Coverage of the requested list:
 
 | # | Requirement | Tests |

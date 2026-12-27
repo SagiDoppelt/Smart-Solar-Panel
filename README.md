@@ -5,8 +5,8 @@ and a Windows PC monitor (C).
 
 | Folder | What |
 |---|---|
-| `HelioGrid/` | firmware sketch, see [HelioGrid/README.md](HelioGrid/README.md) |
-| `HelioGrid_SW/` | PC software, see [HelioGrid_SW/README.md](HelioGrid_SW/README.md) |
+| `FW/HelioGrid/` | firmware sketch, see [FW/HelioGrid/README.md](FW/HelioGrid/README.md) |
+| `SW/` | PC software, see [SW/README.md](SW/README.md) |
 | `Simulator_and_Tests/` | mocks, firmware unit tests, FW-PC link tests, simulator, PID simulation, test script |
 
 **Status:** tested in software and simulation only. Nothing has been run on
@@ -107,14 +107,14 @@ flowchart LR
 
 A corrupted or incomplete line is rejected and counted, and never replaces the
 last valid data. More detail:
-[HelioGrid_SW/docs/architecture.md](HelioGrid_SW/docs/architecture.md).
+[SW/docs/architecture.md](SW/docs/architecture.md).
 
 ## Build
 
-Firmware: open `HelioGrid/HelioGrid.ino` in the Arduino IDE, board
+Firmware: open `FW/HelioGrid/HelioGrid.ino` in the Arduino IDE, board
 **Arduino Uno**, Upload. Serial Monitor 115200 baud, Newline.
 
-PC software (MSYS2 UCRT64 gcc), from **PowerShell** in `HelioGrid_SW`:
+PC software (MSYS2 UCRT64 gcc), from **PowerShell** in `SW`:
 
 ```powershell
 make
@@ -132,15 +132,15 @@ Use MSYS2 `make`, not `mingw32-make`, and do not start it from Git Bash
 ## Run
 
 ```powershell
-.\HelioGrid_SW\build\heliogrid.exe --list-ports
+.\SW\build\heliogrid.exe --list-ports
 ```
 
 ```powershell
-.\HelioGrid_SW\build\heliogrid.exe --port COM3
+.\SW\build\heliogrid.exe --port COM3
 ```
 
 ```powershell
-.\HelioGrid_SW\build\heliogrid.exe --sim --speed 10
+.\SW\build\heliogrid.exe --sim --speed 10
 ```
 
 ## Tests
@@ -172,7 +172,7 @@ model. After `run_all_tests.ps1` has built it:
 Watch a scenario in the PC software:
 
 ```powershell
-.\HelioGrid_SW\build\heliogrid.exe --replay .\Simulator_and_Tests\results\sim\high_sun_telemetry.txt --speed 10
+.\SW\build\heliogrid.exe --replay .\Simulator_and_Tests\results\sim\high_sun_telemetry.txt --speed 10
 ```
 
 Simulation results are **not** hardware results and the PID numbers are not a

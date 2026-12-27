@@ -1,7 +1,7 @@
 /**
  * @file    hgtest.h
  * @brief   Tiny test helper for the PC-side firmware tests (same idea as
- *          HelioGrid_SW/tests/test_framework.h, in C++). TEST CODE ONLY.
+ *          SW/tests/test_framework.h, in C++). TEST CODE ONLY.
  *
  * Every test case prints one line with an ID, the expected result, the
  * actual result and PASS/FAIL, so TEST_RESULTS.md can be filled from the

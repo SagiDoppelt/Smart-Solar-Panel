@@ -1,4 +1,4 @@
-﻿HelioGrid no-hardware test run  2026-12-21 10:42:16
+﻿HelioGrid no-hardware test run  2026-12-27 10:22:16
 === 1. Firmware compilation for Arduino Uno ===
 Sketch uses 17538 bytes (54%) of program storage space. Maximum is 32256 bytes.
 Global variables use 918 bytes (44%) of dynamic memory, leaving 1130 bytes for local variables. Maximum is 2048 bytes.
@@ -7,10 +7,10 @@ Global variables use 918 bytes (44%) of dynamic memory, leaving 1130 bytes for l
 >>> 1b Test override blocked on Uno : PASS  #error stops the build as intended
 
 === 2. Firmware strict warnings (host g++, report only) ===
-HelioGrid\Display.cpp:167:18: warning: useless cast to type 'long unsigned int' [-Wuseless-cast]
-HelioGrid\EnergyManager.cpp:42:7: warning: useless cast to type 'uint32_t' {aka 'unsigned int'} [-Wuseless-cast]
-HelioGrid\PowerSensors.cpp:99:22: warning: useless cast to type 'int32_t' {aka 'int'} [-Wuseless-cast]
-HelioGrid\Scheduler.cpp:14:7: warning: useless cast to type 'uint32_t' {aka 'unsigned int'} [-Wuseless-cast]
+FW\HelioGrid\Display.cpp:167:18: warning: useless cast to type 'long unsigned int' [-Wuseless-cast]
+FW\HelioGrid\EnergyManager.cpp:42:7: warning: useless cast to type 'uint32_t' {aka 'unsigned int'} [-Wuseless-cast]
+FW\HelioGrid\PowerSensors.cpp:99:22: warning: useless cast to type 'int32_t' {aka 'int'} [-Wuseless-cast]
+FW\HelioGrid\Scheduler.cpp:14:7: warning: useless cast to type 'uint32_t' {aka 'unsigned int'} [-Wuseless-cast]
 >>> 2 FW strict warnings : INFO  4 warnings with -Wconversion/-Wsign-conversion/-Wold-style-cast (see log)
 
 === 3. PC software build + unit/integration tests ===
@@ -108,40 +108,40 @@ HelioGrid session (REPLAY, marked SIMULATED)
 
 === 4. Firmware unit tests (real firmware + mocks) ===
 In file included from mocks/Arduino.h:23,
-                 from HelioGrid\Config.h:19,
-                 from HelioGrid\SystemState.h:17,
-                 from HelioGrid\Display.h:17,
-                 from HelioGrid\Display.cpp:5:
-HelioGrid\Display.cpp: In member function 'void Display::formatLine(uint8_t, const SystemState&, char*) const':
-HelioGrid\Display.cpp:191:34: warning: 'mA' directive output may be truncated writing 2 bytes into a region of size between 0 and 14 [-Wformat-truncation=]
+                 from FW\HelioGrid\Config.h:19,
+                 from FW\HelioGrid\SystemState.h:17,
+                 from FW\HelioGrid\Display.h:17,
+                 from FW\HelioGrid\Display.cpp:5:
+FW\HelioGrid\Display.cpp: In member function 'void Display::formatLine(uint8_t, const SystemState&, char*) const':
+FW\HelioGrid\Display.cpp:191:34: warning: 'mA' directive output may be truncated writing 2 bytes into a region of size between 0 and 14 [-Wformat-truncation=]
   191 |       snprintf_P(buf, size, PSTR("Load %smV %smA"), a, b);
 mocks/avr/pgmspace.h:15:18: note: in definition of macro 'PSTR'
    15 | #define PSTR(s) (s)
       |                  ^
-HelioGrid\Display.cpp:191:17: note: 'snprintf' output between 11 and 25 bytes into a destination of size 22
+FW\HelioGrid\Display.cpp:191:17: note: 'snprintf' output between 11 and 25 bytes into a destination of size 22
   191 |       snprintf_P(buf, size, PSTR("Load %smV %smA"), a, b);
-HelioGrid\Display.cpp:186:34: warning: 'mA' directive output may be truncated writing 2 bytes into a region of size between 1 and 15 [-Wformat-truncation=]
+FW\HelioGrid\Display.cpp:186:34: warning: 'mA' directive output may be truncated writing 2 bytes into a region of size between 1 and 15 [-Wformat-truncation=]
   186 |       snprintf_P(buf, size, PSTR("Sol %smV %smA"), a, b);
 mocks/avr/pgmspace.h:15:18: note: in definition of macro 'PSTR'
    15 | #define PSTR(s) (s)
       |                  ^
-HelioGrid\Display.cpp:186:17: note: 'snprintf' output between 10 and 24 bytes into a destination of size 22
+FW\HelioGrid\Display.cpp:186:17: note: 'snprintf' output between 10 and 24 bytes into a destination of size 22
   186 |       snprintf_P(buf, size, PSTR("Sol %smV %smA"), a, b);
-HelioGrid\Display.cpp:181:34: warning: '%s' directive output may be truncated writing up to 7 bytes into a region of size between 3 and 17 [-Wformat-truncation=]
+FW\HelioGrid\Display.cpp:181:34: warning: '%s' directive output may be truncated writing up to 7 bytes into a region of size between 3 and 17 [-Wformat-truncation=]
   181 |       snprintf_P(buf, size, PSTR("P%s e%s T%s e%s"), a, b, c, d);
       |                                                            ~
 mocks/avr/pgmspace.h:15:18: note: in definition of macro 'PSTR'
    15 | #define PSTR(s) (s)
       |                  ^
-HelioGrid\Display.cpp:181:17: note: 'snprintf' output between 8 and 36 bytes into a destination of size 22
+FW\HelioGrid\Display.cpp:181:17: note: 'snprintf' output between 8 and 36 bytes into a destination of size 22
   181 |       snprintf_P(buf, size, PSTR("P%s e%s T%s e%s"), a, b, c, d);
-HelioGrid\Display.cpp:174:34: warning: '%s' directive output may be truncated writing up to 7 bytes into a region of size between 4 and 18 [-Wformat-truncation=]
+FW\HelioGrid\Display.cpp:174:34: warning: '%s' directive output may be truncated writing up to 7 bytes into a region of size between 4 and 18 [-Wformat-truncation=]
   174 |       snprintf_P(buf, size, PSTR("L %s %s %s %s"), a, b, c, d);
       |                                                          ~
 mocks/avr/pgmspace.h:15:18: note: in definition of macro 'PSTR'
    15 | #define PSTR(s) (s)
       |                  ^
-HelioGrid\Display.cpp:174:17: note: 'snprintf' output between 6 and 34 bytes into a destination of size 22
+FW\HelioGrid\Display.cpp:174:17: note: 'snprintf' output between 6 and 34 bytes into a destination of size 22
   174 |       snprintf_P(buf, size, PSTR("L %s %s %s %s"), a, b, c, d);
 HelioGrid FIRMWARE unit tests (real firmware code on the PC, mocked hardware)
 
@@ -208,40 +208,40 @@ FW-SW link tests: 8 cases, 0 failed; 44 checks, 0 failed
 
 === 6. System simulator (real firmware loop + plant model) ===
 In file included from mocks/Arduino.h:23,
-                 from HelioGrid\Config.h:19,
-                 from HelioGrid\SystemState.h:17,
-                 from HelioGrid\Display.h:17,
-                 from HelioGrid\Display.cpp:5:
-HelioGrid\Display.cpp: In member function 'void Display::formatLine(uint8_t, const SystemState&, char*) const':
-HelioGrid\Display.cpp:191:34: warning: 'mA' directive output may be truncated writing 2 bytes into a region of size between 0 and 14 [-Wformat-truncation=]
+                 from FW\HelioGrid\Config.h:19,
+                 from FW\HelioGrid\SystemState.h:17,
+                 from FW\HelioGrid\Display.h:17,
+                 from FW\HelioGrid\Display.cpp:5:
+FW\HelioGrid\Display.cpp: In member function 'void Display::formatLine(uint8_t, const SystemState&, char*) const':
+FW\HelioGrid\Display.cpp:191:34: warning: 'mA' directive output may be truncated writing 2 bytes into a region of size between 0 and 14 [-Wformat-truncation=]
   191 |       snprintf_P(buf, size, PSTR("Load %smV %smA"), a, b);
 mocks/avr/pgmspace.h:15:18: note: in definition of macro 'PSTR'
    15 | #define PSTR(s) (s)
       |                  ^
-HelioGrid\Display.cpp:191:17: note: 'snprintf' output between 11 and 25 bytes into a destination of size 22
+FW\HelioGrid\Display.cpp:191:17: note: 'snprintf' output between 11 and 25 bytes into a destination of size 22
   191 |       snprintf_P(buf, size, PSTR("Load %smV %smA"), a, b);
-HelioGrid\Display.cpp:186:34: warning: 'mA' directive output may be truncated writing 2 bytes into a region of size between 1 and 15 [-Wformat-truncation=]
+FW\HelioGrid\Display.cpp:186:34: warning: 'mA' directive output may be truncated writing 2 bytes into a region of size between 1 and 15 [-Wformat-truncation=]
   186 |       snprintf_P(buf, size, PSTR("Sol %smV %smA"), a, b);
 mocks/avr/pgmspace.h:15:18: note: in definition of macro 'PSTR'
    15 | #define PSTR(s) (s)
       |                  ^
-HelioGrid\Display.cpp:186:17: note: 'snprintf' output between 10 and 24 bytes into a destination of size 22
+FW\HelioGrid\Display.cpp:186:17: note: 'snprintf' output between 10 and 24 bytes into a destination of size 22
   186 |       snprintf_P(buf, size, PSTR("Sol %smV %smA"), a, b);
-HelioGrid\Display.cpp:181:34: warning: '%s' directive output may be truncated writing up to 7 bytes into a region of size between 3 and 17 [-Wformat-truncation=]
+FW\HelioGrid\Display.cpp:181:34: warning: '%s' directive output may be truncated writing up to 7 bytes into a region of size between 3 and 17 [-Wformat-truncation=]
   181 |       snprintf_P(buf, size, PSTR("P%s e%s T%s e%s"), a, b, c, d);
       |                                                            ~
 mocks/avr/pgmspace.h:15:18: note: in definition of macro 'PSTR'
    15 | #define PSTR(s) (s)
       |                  ^
-HelioGrid\Display.cpp:181:17: note: 'snprintf' output between 8 and 36 bytes into a destination of size 22
+FW\HelioGrid\Display.cpp:181:17: note: 'snprintf' output between 8 and 36 bytes into a destination of size 22
   181 |       snprintf_P(buf, size, PSTR("P%s e%s T%s e%s"), a, b, c, d);
-HelioGrid\Display.cpp:174:34: warning: '%s' directive output may be truncated writing up to 7 bytes into a region of size between 4 and 18 [-Wformat-truncation=]
+FW\HelioGrid\Display.cpp:174:34: warning: '%s' directive output may be truncated writing up to 7 bytes into a region of size between 4 and 18 [-Wformat-truncation=]
   174 |       snprintf_P(buf, size, PSTR("L %s %s %s %s"), a, b, c, d);
       |                                                          ~
 mocks/avr/pgmspace.h:15:18: note: in definition of macro 'PSTR'
    15 | #define PSTR(s) (s)
       |                  ^
-HelioGrid\Display.cpp:174:17: note: 'snprintf' output between 6 and 34 bytes into a destination of size 22
+FW\HelioGrid\Display.cpp:174:17: note: 'snprintf' output between 6 and 34 bytes into a destination of size 22
   174 |       snprintf_P(buf, size, PSTR("L %s %s %s %s"), a, b, c, d);
 HelioGrid system simulator - REAL firmware (setup/loop) + plant model
 SIMULATION ONLY: results say nothing about the real hardware.

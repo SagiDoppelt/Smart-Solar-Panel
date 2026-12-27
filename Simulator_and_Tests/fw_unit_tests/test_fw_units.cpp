@@ -1,6 +1,6 @@
 /**
  * @file    test_fw_units.cpp
- * @brief   Unit tests of the REAL firmware modules (HelioGrid/ .cpp files),
+ * @brief   Unit tests of the REAL firmware modules (FW/HelioGrid/ .cpp files),
  *          compiled for the PC with g++ against the mocks in ../mocks.
  *
  * Nothing here is a copy of firmware logic: each test drives the firmware

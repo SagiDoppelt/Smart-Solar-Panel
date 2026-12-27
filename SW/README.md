@@ -1,7 +1,7 @@
 # HelioGrid PC software
 
 PC-side monitor for the HelioGrid solar tracker (Arduino Uno firmware in
-`../HelioGrid`). Written in C11 for Windows 10/11. It receives the
+`../FW/HelioGrid`). Written in C11 for Windows 10/11. It receives the
 firmware's telemetry over USB serial, checks every line, keeps the latest
 valid state and a 10-minute history, writes CSV logs, computes energy and
 PID statistics, and shows everything on a console dashboard or an optional
@@ -23,7 +23,7 @@ The Arduino does all control. The PC only listens (and can send `PING`,
 
 ## Building
 
-Open PowerShell in the `HelioGrid_SW` folder and put the MSYS2 tools on the
+Open PowerShell in the `SW` folder and put the MSYS2 tools on the
 path for this window:
 
 ```powershell
@@ -128,7 +128,7 @@ The comparison is only meaningful if both runs had similar light.
 ## Project layout
 
 ```
-HelioGrid_SW/
+SW/
 ├── src/            C modules (see docs/architecture.md)
 ├── include/        headers, one per module + config.h, system_state.h
 ├── tests/          unit + integration tests (test_main.c runs them all)

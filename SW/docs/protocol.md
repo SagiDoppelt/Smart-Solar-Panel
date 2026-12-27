@@ -3,7 +3,7 @@
 > The verified, up-to-date contract (with test references) is
 > [../../COMMUNICATION_PROTOCOL.md](../../COMMUNICATION_PROTOCOL.md).
 
-This is the contract between the Arduino firmware (`HelioGrid/Telemetry.cpp`)
+This is the contract between the Arduino firmware (`FW/HelioGrid/Telemetry.cpp`)
 and the PC software (`protocol.c`, `parser.c`). It was written by reading the
 firmware source; **real hardware communication has not been tested yet**.
 

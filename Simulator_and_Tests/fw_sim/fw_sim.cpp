@@ -42,7 +42,7 @@
 #include "Wire.h"
 
 // The real firmware sketch (setup, loop, all module instances, gState).
-#include "../../HelioGrid/HelioGrid.ino"
+#include "../../FW/HelioGrid/HelioGrid.ino"
 
 static_assert(!Config::HARDWARE_ACCESS_ENABLED,
               "the system simulator must run the production configuration");

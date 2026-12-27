@@ -1,5 +1,13 @@
 # Changelog
 
+## Folder layout: FW and SW (December 2026)
+
+- `HelioGrid/` moved to `FW/HelioGrid/` (the Arduino IDE needs the sketch
+  folder to have the same name as `HelioGrid.ino`).
+- `HelioGrid_SW/` renamed to `SW/`.
+- Paths in the test script, tests and documents updated. No change in
+  behaviour. Entries below use the old folder names.
+
 ## V&V round, no hardware (December 2026)
 
 Before this round the folder was not a git repository. A repository was

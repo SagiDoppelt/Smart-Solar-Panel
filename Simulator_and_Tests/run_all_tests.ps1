@@ -23,8 +23,8 @@ param([switch]$SkipFirmwareBuild)
 $ErrorActionPreference = "Continue"
 $Here = $PSScriptRoot
 $Root = Split-Path $Here -Parent
-$FwDir = Join-Path $Root "HelioGrid"
-$SwDir = Join-Path $Root "HelioGrid_SW"
+$FwDir = Join-Path $Root "FW\HelioGrid"
+$SwDir = Join-Path $Root "SW"
 Set-Location $Here
 
 # Tools. gcc needs a writable TMP with an ASCII path.

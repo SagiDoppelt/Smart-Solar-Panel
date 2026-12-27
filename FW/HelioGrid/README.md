@@ -11,7 +11,7 @@ Wiring and addresses marked `[VERIFY]` are still unverified.
 
 ## Running it
 
-Open `HelioGrid/HelioGrid.ino` in Arduino IDE, select
+Open `FW/HelioGrid/HelioGrid.ino` in Arduino IDE, select
 **Tools > Board > Arduino Uno**, upload, then open **Serial Monitor** at
 **115200 baud** with line ending **Newline**.
 
@@ -104,7 +104,7 @@ HG,3000,512,512,512,512,0,0,90,90,0,6000,150,900,3700,100,370,3700,NORM,ON,ON,SO
 Commands (end with newline): `PING`, `STATUS`, `HEADER`, `FAULTS`, `HELP`.
 `FAULTS` answers `#FAULTS,<n>`, where `<n>` is the fault bit mask
 (1 stuck LDR, 2 solar sensor, 4 load sensor, 8 battery unknown, 16 display).
-The full contract is in [../COMMUNICATION_PROTOCOL.md](../COMMUNICATION_PROTOCOL.md).
+The full contract is in [../../COMMUNICATION_PROTOCOL.md](../../COMMUNICATION_PROTOCOL.md).
 
 The header is printed at every boot (this was broken before the V&V work:
 `Telemetry::begin` set `initialized` after trying to send it).
@@ -146,9 +146,9 @@ module faults into `status.faultFlags` every loop.
 ## Tests without hardware
 
 Host unit tests, FW-PC link tests, a firmware-in-the-loop simulator and a PID
-simulation are in `../Simulator_and_Tests`; run
-`../Simulator_and_Tests/run_all_tests.ps1`. See `../TEST_PLAN.md` and
-`../HARDWARE_INTEGRATION_PLAN.md`.
+simulation are in `../../Simulator_and_Tests`; run
+`../../Simulator_and_Tests/run_all_tests.ps1`. See `../../TEST_PLAN.md` and
+`../../HARDWARE_INTEGRATION_PLAN.md`.
 
 ## Remaining TODO
 
@@ -157,4 +157,4 @@ simulation are in `../Simulator_and_Tests`; run
 - Detect INA219 power-on reset (lost calibration) if seen in tests.
 - Display: retry init after repeated I2C failures.
 - Optional: charger status signals, more PC commands.
-- See `../REMAINING_TASKS.md` for the full list.
+- See `../../REMAINING_TASKS.md` for the full list.

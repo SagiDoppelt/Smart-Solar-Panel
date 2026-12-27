@@ -5,9 +5,9 @@ compiling the firmware's `Telemetry.cpp` and the PC's `protocol.c` /
 `parser.c` into one test program (`Simulator_and_Tests/fw_sw_link`, LINK-01..08).
 Hardware communication over a real cable has **not** been tested yet.
 
-Sources of truth: firmware `HelioGrid/Telemetry.cpp`, `HelioGrid/Config.h`;
-PC `HelioGrid_SW/src/protocol.c`, `parser.c`, `include/config.h`.
-`HelioGrid_SW/docs/protocol.md` has the PC-side detail (validation, v2 proposal).
+Sources of truth: firmware `FW/HelioGrid/Telemetry.cpp`, `FW/HelioGrid/Config.h`;
+PC `SW/src/protocol.c`, `parser.c`, `include/config.h`.
+`SW/docs/protocol.md` has the PC-side detail (validation, v2 proposal).
 
 ## 1. Physical link
 
