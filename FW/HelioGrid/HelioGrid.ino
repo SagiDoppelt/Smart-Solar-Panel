@@ -167,6 +167,4 @@ void loop() {
       telemetry.sendStatus(gState);
     }
   }
-
-  // TODO(tune): Watchdog (avr/wdt.h) once worst-case loop time is measured.
 }

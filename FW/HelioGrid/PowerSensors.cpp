@@ -141,9 +141,8 @@ void PowerSensors::update(PowerState& out, uint32_t nowMs) {
 
   updateChannel(Config::I2C_ADDR_INA219_SOLAR, solarPresent_, out.solar, nowMs);
   updateChannel(Config::I2C_ADDR_INA219_LOAD, loadPresent_, out.load, nowMs);
-  // TODO(tune): A power-on reset of the INA219 clears calibration and makes
-  //             current read 0 while still answering. Detect by reading back
-  //             REG_CALIBRATION periodically if this shows up in tests.
+  // Limit: a power-on reset of the INA219 alone clears its calibration and
+  // makes current read 0 while it still answers. Reset the Uno to recover.
 }
 
 const ModuleStatus& PowerSensors::status() const { return status_; }

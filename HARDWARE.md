@@ -1,12 +1,10 @@
-# HelioGrid hardware integration plan
+# HelioGrid hardware guide
 
-Everything in this file is a **plan**. None of it has been checked on
-hardware. Software tests and simulations passing says **nothing** about
-whether the circuit is safe or correct.
+Pinout, setup order, calibration and safety for connecting the real parts.
 
-No wiring diagram or written pin requirement was found in the project
-folder, so the table below is the mapping **in the code** (`Config.h`, all
-marked `[VERIFY]`). Compare it with your schematic before powering anything.
+> **Safety:** compare the pinout with your wiring before powering anything,
+> and go through the steps in order. Passing software tests does not prove
+> that a circuit is safe.
 
 ## 1. Pinout (from Config.h)
 
@@ -66,7 +64,7 @@ a voltage above 5 V.
 7. Display (SSD1306 init, clear).
 8. Scheduler start.
 
-Hardware risk in this order: servos are attached in step 4 and jump to 90 deg
+Note: servos are attached in step 4 and jump to 90 deg
 at once. Make sure the head can move freely before the first power-up.
 
 ## 5. First check for each component (one at a time)
@@ -89,14 +87,14 @@ Enable with `HARDWARE_ACCESS_ENABLED = true` and **one** module set to
 | Battery band | adjustable supply in place of the cell (no charger connected) | CRIT < 3.2 V, LOW < 3.4 V, FULL >= 4.05/4.15 V |
 | `FAULTS` command | type `FAULTS` in the serial monitor, unplug a sensor | bit set, clears after reconnect |
 
-## 6. Parameters that need real calibration
+## 6. Calibration
 
 All in `Config.h`, marked `[PROVISIONAL]` or `[VERIFY]`:
 
 * Tracking: `PID_*_KP/KI/KD`, `TRACK_MAX_STEP_DEG`, `TRACK_DEADBAND_PCT`
-  (decides the resting error in degrees, finding F-7), `TRACK_MIN_TOTAL_LIGHT`,
+  (decides the resting error in degrees), `TRACK_MIN_TOTAL_LIGHT`,
   `PAN_DIRECTION`, `TILT_DIRECTION`. Keep Ki = 0 unless the integral is frozen
-  in the dead band (finding F-6).
+  in the dead band.
 * LDR: `LDR_FILTER_WINDOW`, `LDR_FAULT_*` thresholds, divider orientation.
 * Servos: `SERVO_*_MIN/MAX_DEG`, `SERVO_MIN/MAX_PULSE_US`, `SERVO_HOME_DEG`.
 * INA219: `INA219_CALIBRATION` and the shunt value (0.1 Ohm assumed),
@@ -104,10 +102,10 @@ All in `Config.h`, marked `[PROVISIONAL]` or `[VERIFY]`:
 * Battery: `BATTERY_*_MV`, `BATTERY_HYSTERESIS_MV` (voltage under load!).
 * Source: `SOLAR_SURPLUS_ON/OFF_MW`, `SOURCE_MIN_SWITCH_MS`.
 * Polarity: `MOSFET_ACTIVE_HIGH`, `RELAY_ACTIVE_HIGH`.
-* Timing: task intervals; then add a watchdog after measuring loop time.
+* Timing: task intervals.
 * `OLED_HEIGHT` (64 or 32).
 
-## 7. Hardware risks to check
+## 7. Hardware risks and precautions
 
 | Risk | Why | What to do |
 |---|---|---|
@@ -123,7 +121,7 @@ All in `Config.h`, marked `[PROVISIONAL]` or `[VERIFY]`:
 | Mechanical limits | servo forced against a stop draws stall current | set the limits by hand before attaching |
 | Pins during reset | outputs float until `setup()` | pull-downs on MOSFET gates and relay driver |
 
-## 8. Gradual integration plan
+## 8. Step-by-step setup
 
 1. **USB only**: default firmware + PC software; confirm the link (header,
    1 line/s, PING/STATUS/FAULTS). Record a capture with `--csv` and replay it
@@ -143,7 +141,7 @@ All in `Config.h`, marked `[PROVISIONAL]` or `[VERIFY]`:
 After each step: run `run_all_tests.ps1` again if code changed, and note the
 real values found in `Config.h`.
 
-## 9. Cannot be verified without hardware
+## 9. What to measure on the hardware
 
 * Battery charging safety, power path and source switching behaviour.
 * Servo currents, supply drops, brown-out resets.

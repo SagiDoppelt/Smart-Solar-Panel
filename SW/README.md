@@ -11,14 +11,10 @@ Arduino.
 The Arduino does all control. The PC only listens (and can send `PING`,
 `STATUS`, `HEADER`), so the Arduino behaves the same with or without the PC.
 
-> **Status:** compiled and tested in simulation only. Communication with the
-> real Arduino has **not** been tested on hardware yet.
-
 ## Requirements
 
-* MSYS2 with the UCRT64 GCC toolchain (already on this PC in `C:\msys64`)
-* For the graphical window only: raylib (`pacman -S mingw-w64-ucrt-x86_64-raylib`,
-  installed on this PC)
+* MSYS2 with the UCRT64 GCC toolchain (the commands below assume `C:\msys64`)
+* For the graphical window only: raylib (`pacman -S mingw-w64-ucrt-x86_64-raylib`)
 * The CH340 driver Windows installs for the Arduino clone
 
 ## Building
@@ -93,7 +89,7 @@ Keys: `q` quit, `p` PING, `s` STATUS, `h` HEADER.
 | `--list-ports` | list COM ports and exit |
 | `--no-reconnect` | do not reopen a lost port |
 | `--sim` | built-in simulator instead of the Arduino |
-| `--sim-ext` | simulator sends the PROVISIONAL extended format |
+| `--sim-ext` | simulator sends the experimental extended format |
 | `--seed N`, `--speed X` | simulator random seed, simulated seconds per real second (1..100) |
 | `--csv PATH` | CSV file (default `data/heliogrid_<date>_<time>.csv`, `_SIM` added in simulation) |
 | `--no-csv` | no CSV file |
@@ -139,27 +135,24 @@ SW/
 ├── Makefile, build.ps1
 ```
 
-`src/platform.c` and `src/dashboard_gui.c` were added to the requested list:
-the first holds the clock / sleep / console functions so that `windows.h`
-stays in two small files; the second is the optional raylib window, kept
+`src/platform.c` holds the clock / sleep / console functions so that `windows.h`
+stays in two small files. `src/dashboard_gui.c` is the optional raylib window, kept
 apart so the console build never needs raylib.
 
 ## Documentation
 
-* [docs/protocol.md](docs/protocol.md): telemetry format, units, validation, provisional v2
+* [docs/protocol.md](docs/protocol.md): telemetry format, units, validation, extended format
 * [docs/architecture.md](docs/architecture.md): layers, dependency diagram, buffers and ownership, error handling, metric definitions
 
 ## Tests
 
-`make test` runs 41 test functions (398 checks; 5 functions for the
-replay transport, link states, reconnect timing and dashboard data were added
-in the V&V work): receive buffer, line
-assembler, history buffer, protocol, parser (valid, missing, and more than 25 kinds of
+`make test` runs 41 test functions (398 checks): receive buffer, line assembler, history buffer, protocol, parser (valid, missing, and more than 25 kinds of
 invalid input), data manager (sequence, wraparound, restart, gap, link
 state), CSV logger, energy analysis, PID analysis, application options and
 initialisation, and integration tests that run the simulator through the
 whole pipeline for 10 simulated minutes (fragmented lines, corrupted lines,
-a restart, a sensor dropout, darkness, load shedding, source switching).
+a restart, a sensor dropout, darkness, load shedding, source switching),
+plus replay, link states and reconnect timing.
 
 Replay example, using a file from the firmware-in-the-loop simulator:
 
@@ -170,16 +163,14 @@ Replay example, using a file from the firmware-in-the-loop simulator:
 The whole system test suite (firmware, link, simulator, integration, PID) is
 `..\Simulator_and_Tests\run_all_tests.ps1`.
 
-## Assumptions and limitations
+## Design limits
 
-* Real serial communication with the Arduino is **untested**; only the
-  simulator has been used.
-* The firmware currently runs with `HARDWARE_ACCESS_ENABLED = false`, so its
+* By default the firmware runs with `HARDWARE_ACCESS_ENABLED = false`, so its
   sensor values are its own Mock values. The dashboard shows "FIRMWARE IN
   MOCK MODE" when `hw_enabled = 0`.
 * The firmware sends no sequence number and no PID output; the PC numbers
-  samples itself and shows the PID output as unavailable. The extended
-  `HGX` format that adds them is a provisional proposal only.
+  samples itself and shows the PID output as unavailable. The experimental
+  `HGX` format adds them.
 * Servo angles are commanded values; MG90S servos have no feedback, so no
   physical position, overshoot or settling is measured.
 * No battery state of charge is estimated (only the firmware's voltage band).

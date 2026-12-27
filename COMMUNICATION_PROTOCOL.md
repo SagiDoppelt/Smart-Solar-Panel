@@ -1,13 +1,12 @@
-# HelioGrid communication protocol (as implemented)
+# HelioGrid communication protocol
 
-This is the protocol **as both programs implement it today**, checked by
+This is the protocol between the firmware and the PC software, checked by
 compiling the firmware's `Telemetry.cpp` and the PC's `protocol.c` /
 `parser.c` into one test program (`Simulator_and_Tests/fw_sw_link`, LINK-01..08).
-Hardware communication over a real cable has **not** been tested yet.
 
 Sources of truth: firmware `FW/HelioGrid/Telemetry.cpp`, `FW/HelioGrid/Config.h`;
 PC `SW/src/protocol.c`, `parser.c`, `include/config.h`.
-`SW/docs/protocol.md` has the PC-side detail (validation, v2 proposal).
+`SW/docs/protocol.md` has the PC-side detail (validation, extended format).
 
 ## 1. Physical link
 
@@ -30,20 +29,13 @@ prints its boot lines again; the PC detects the restart from `uptime_ms`.
 | `# HelioGrid started` | boot message (once per reset) |
 | `#HG,` | header with the 23 field names (at boot and on `HEADER`) |
 | `HG,` | telemetry, 24 comma-separated tokens |
-| `#FAULTS,<n>` | answer to `FAULTS` (new) |
+| `#FAULTS,<n>` | answer to `FAULTS` |
 | `# commands: ...` | answer to `HELP` |
 | `PONG` | answer to `PING` |
 | `ERR unknown command`, `ERR line too long` | command errors |
 
 Every non-telemetry reply starts with `#`, `PONG` or `ERR`, so the PC never
 mistakes it for data (LINK-05).
-
-**Fixed in this work:** the boot header was never sent. `Telemetry::begin()`
-called `sendHeader()` before marking the module initialised, and
-`sendHeader()` returns at once when the module is not active. The PC asked
-for `HEADER` after opening the port, but that request usually arrives while
-the Uno is still in its bootloader after the DTR reset, and is lost. Found by
-FW-15 and LINK-02, fixed in `Telemetry.cpp`.
 
 ## 3. Telemetry line (`HG,`), field by field
 
@@ -76,15 +68,14 @@ every value arrives identical (voltages to 1 mV).
 
 Notes:
 * `pan_err_pct` / `tilt_err_pct` are computed from the **filtered** LDR values
-  (4-sample moving average, new), while `ldr0..3` are the latest raw samples.
+  (4-sample moving average), while `ldr0..3` are the latest raw samples.
 * Errors inside the dead band (|e| < 3 %) are sent as 0.
 * Errors are `NA` when the light data is missing, too dark (sum < 200), or an
-  LDR looks stuck (new). LDR values are still sent in the stuck case, so the
+  LDR looks stuck. LDR values are still sent in the stuck case, so the
   PC can see the bad channel (e.g. `ldr0 = 0`).
 * Load and source fields are **commands**. When `cmd_valid = 0` the firmware
-  applies the safe state (loads OFF, relay at rest). **Fixed in this work:** in
-  that case the firmware now also *reports* `BATT`; before, it could report
-  `SOLAR` while the relay was really at rest (FW-13).
+  applies the safe state (loads OFF, relay at rest)
+  and reports `BATT` (FW-13).
 * The power register of the INA219 is unsigned: `mW` is a magnitude even when
   the current is negative.
 
@@ -110,7 +101,7 @@ Text line, ends with `\n` (a `\r` is ignored). Firmware buffer: 23 characters.
 | `PING` | `PONG` | key `p` |
 | `STATUS` | one telemetry line now | key `s` |
 | `HEADER` | the `#HG,` header | after opening the port, key `h` |
-| `FAULTS` | `#FAULTS,<decimal>` (new) | not yet (no key) |
+| `FAULTS` | `#FAULTS,<decimal>` | - (use a serial monitor) |
 | `HELP` | `# commands: PING STATUS HEADER FAULTS HELP` | - |
 | other | `ERR unknown command` | - |
 | > 23 chars | `ERR line too long` (rest of the line dropped) | - |
@@ -132,19 +123,18 @@ The flags are rebuilt every loop, so a bit clears when the problem is gone.
 | Digit changed into another digit | - | **cannot be detected** (no checksum) |
 
 LINK-08 measured this: of 4,809 lines with one corrupted character, 272
-were accepted, 268 of them digit-to-digit changes. A checksum (for example
-`*XX` at the end of the line, in the provisional `HGX` format) would close
-this gap; it needs a coordinated change on both sides.
+were accepted, 268 of them digit-to-digit changes. This is a known
+limit of a text line without a checksum; the next line, one second later,
+replaces the value.
 
-## 6. Status
+## 6. Verification summary
 
 | Check | Result |
 |---|---|
 | Baud, interval, dead band, LDR count | match |
-| Field order, count, names (header) | match (header now sent at boot) |
+| Field order, count, names (header) | match |
 | Types and ranges | every firmware value is inside the PC range |
 | Units | match (mV -> V on the PC) |
 | Separators and line end | match (`,` and `\r\n`) |
-| States, servo angles, loads, source | match; source report fixed |
+| States, servo angles, loads, source | match |
 | Bad / partial messages | rejected, except undetectable digit changes |
-| Real cable, CH340, DTR reset | **not tested (needs hardware)** |

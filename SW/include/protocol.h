@@ -11,7 +11,7 @@
  *    "# <text>"                         comment / start-up message
  *    "PONG"                             answer to PING
  *    "ERR <text>"                       command error
- *    "HGX,2,<seq>,<23 values>,<3 more>" PROVISIONAL extended format, NOT yet
+ *    "HGX,2,<seq>,<23 values>,<3 more>" experimental extended format, NOT
  *                                       sent by the firmware (see docs)
  *  A missing measurement is sent as "NA", never as 0.
  *

@@ -27,9 +27,7 @@ class PeriodicTask {
   uint32_t intervalMs_;
   uint32_t lastRunMs_;
 
-  // TODO: Decide catch-up policy (fixed-rate vs. fixed-delay) when a task
-  //       overruns. Current behaviour: fixed-delay (re-arm from now).
-  // TODO: Optional overrun counter for diagnostics.
+  // Overrun policy: fixed-delay (re-arm from now), missed runs are skipped.
 };
 
 #endif  // HELIOGRID_SCHEDULER_H

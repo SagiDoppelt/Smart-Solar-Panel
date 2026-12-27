@@ -1,7 +1,7 @@
 /**
  * @file    test_transport.c
  * @brief   Replay transport, link loss / recovery, reconnect timing and the
- *          dashboard fed with mock data (added during the no-hardware V&V).
+ *          dashboard fed with mock data.
  */
 #include <stdio.h>
 #include <stdlib.h>

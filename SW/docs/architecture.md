@@ -19,8 +19,8 @@ same whether the PC is connected or not.
 
 Shared types live in `system_state.h` and `config.h`, which depend on nothing.
 
-`windows.h` is included only in `serial.c` and `platform.c`. `platform.c` was
-added next to the requested modules because the clock, sleep and console
+`windows.h` is included only in `serial.c` and `platform.c`. `platform.c` is a
+separate module because the clock, sleep and console
 keyboard are also operating-system services; putting them in `serial.c`
 would give that module two jobs.
 
@@ -161,13 +161,13 @@ light; the software cannot check that.
 feedback: mean error, MAE, RMSE, max |e|, time in the dead band (|e| < 3 %),
 settling time (from leaving the band until an uninterrupted 3 s stay inside
 it begins), servo command travel and changes per minute, and mean |PID
-output| when the provisional format provides it. Resolution = 1 s
+output| when the extended format provides it. Resolution = 1 s
 (telemetry period). Physical overshoot and physical settling are not claimed.
 
 ## Design decisions
 
 * **Text protocol kept as the firmware has it.** The PC adapts to the real
-  firmware format; extensions are only a documented provisional proposal.
+  firmware format; the extended format is optional and experimental.
 * **Validity flags everywhere** instead of magic numbers for "missing".
 * **Parse into a local copy, publish on success**, so bad data never
   overwrites good data.

@@ -65,7 +65,7 @@ struct TrackingState {
   uint32_t timestampMs = 0;
 
   // NOTE: MG90S servos provide no position feedback, so there is no
-  // measured angle. TODO: Add measured fields only if feedback is added.
+  // measured angle.
 };
 
 // ---------------------------------------------------------------------------
@@ -99,18 +99,17 @@ struct BatteryState {
   uint32_t     timestampMs  = 0;
 
   // NOTE: State of Charge is intentionally absent: no SoC measurement exists.
-  // TODO: Charger status signals, if the charging module exposes them.
 };
 
 // ---------------------------------------------------------------------------
 // Energy management (commanded outputs)
 // ---------------------------------------------------------------------------
 /// Logical intent for an output, independent of electrical drive level
-/// (active HIGH/LOW is not yet verified).
+/// (active HIGH/LOW is set in Config.h).
 enum class OutputCommand : uint8_t { Off = 0, On = 1 };
 
-/// Logical relay intent. "Rest" = relay coil de-energized. Which power
-/// source each position selects is not yet defined. [VERIFY] wiring.
+/// Logical relay intent. "Rest" = relay coil de-energized. Rest = battery,
+/// Switched = solar. [VERIFY] wiring.
 enum class SourceSelect : uint8_t { Rest = 0, Switched = 1 };
 
 struct EnergyState {

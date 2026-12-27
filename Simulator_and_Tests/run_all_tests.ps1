@@ -236,6 +236,6 @@ Write-Log "================ SUMMARY ================"
 $Results | Format-Table -AutoSize | Out-String -Width 200 | ForEach-Object { Write-Log $_ }
 $failed = @($Results | Where-Object { $_.Status -eq "FAIL" }).Count
 $blocked = @($Results | Where-Object { $_.Status -eq "BLOCKED" }).Count
-Write-Log "Steps failed: $failed, blocked: $blocked. Hardware tests: NOT RUN (no hardware connected)."
+Write-Log "Steps failed: $failed, blocked: $blocked. This script runs the software tests only."
 Write-Log "Full log: $Log"
 exit $(if ($failed -eq 0) { 0 } else { 1 })

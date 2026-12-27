@@ -216,7 +216,6 @@ void Display::update(const SystemState& state, uint32_t nowMs) {
   char buf[CHARS_PER_LINE + 1];
   formatLine(nextLine_, state, buf);
   // A failed write is reported through FAULT_DISPLAY (lastWriteOk()).
-  // TODO(tune): try begin() again after several failures, if seen on HW.
   lastWriteOk_ = drawLine(nextLine_, buf);
   nextLine_ = static_cast<uint8_t>((nextLine_ + 1) % PAGES);
 }

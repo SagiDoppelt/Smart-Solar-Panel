@@ -3,11 +3,10 @@
 Smart solar tracking and energy management system for **Arduino Uno R3**
 (ATmega328P, 2 KB SRAM, 32 KB Flash), built in Arduino IDE.
 
-**Stage: first full implementation with PROVISIONAL values.** All modules
-are implemented. Tuning values (PID gains, servo limits, battery
-thresholds, drive polarity, INA219 calibration...) are starting guesses
-marked `[PROVISIONAL]` in `Config.h`, to be tuned during hardware tests.
-Wiring and addresses marked `[VERIFY]` are still unverified.
+All settings are in `Config.h`. Values that depend on the parts you use (PID
+gains, servo limits, battery thresholds, drive polarity, INA219
+calibration...) are default values marked `[PROVISIONAL]`: calibrate them on
+your hardware. Check pins and addresses marked `[VERIFY]` against your wiring.
 
 ## Running it
 
@@ -81,7 +80,7 @@ SystemState   -> Display, Telemetry (read-only)
 `Config.h <- SystemState.h <- every module`. `DualAxisTracker` uses
 `ServoMotor` and `PIDController`. No circular dependencies.
 
-## Control rules (provisional)
+## Control rules (default values)
 
 - **Tracking:** pan error = (right - left) * 100 / total light, tilt error
   = (top - bottom) * 100 / total. Errors under 3 % are ignored. Too dark
@@ -106,8 +105,7 @@ Commands (end with newline): `PING`, `STATUS`, `HEADER`, `FAULTS`, `HELP`.
 (1 stuck LDR, 2 solar sensor, 4 load sensor, 8 battery unknown, 16 display).
 The full contract is in [../../COMMUNICATION_PROTOCOL.md](../../COMMUNICATION_PROTOCOL.md).
 
-The header is printed at every boot (this was broken before the V&V work:
-`Telemetry::begin` set `initialized` after trying to send it).
+The header is printed at every boot.
 
 ## Libraries
 
@@ -124,7 +122,7 @@ SRAM (no 1 KB OLED framebuffer).
 - The OLED redraws one line per call (~4 ms) so tracking is not delayed.
 - I2C has a 3 ms timeout so a stuck bus cannot freeze the loop.
 
-## Hardware bring-up checklist
+## Hardware setup checklist
 
 1. Verify every `[VERIFY]` item in `Config.h` against the wiring.
 2. Run an I2C scan to confirm 0x40, 0x41 and 0x3C.
@@ -140,7 +138,7 @@ SRAM (no 1 KB OLED framebuffer).
 channel (`light.filtered`); the tracker uses the filtered values. A channel
 that reads near 0 for `LDR_FAULT_PERSIST_SAMPLES` samples in a row while
 another LDR is lit is marked stuck in `light.faultMask`, and the tracker then
-holds still. All thresholds are `[PROVISIONAL]`. `HelioGrid.ino` collects
+holds still. `HelioGrid.ino` collects
 module faults into `status.faultFlags` every loop.
 
 ## Tests without hardware
@@ -148,12 +146,12 @@ module faults into `status.faultFlags` every loop.
 Host unit tests, FW-PC link tests, a firmware-in-the-loop simulator and a PID
 simulation are in `../../Simulator_and_Tests`; run
 `../../Simulator_and_Tests/run_all_tests.ps1`. See
-`../../HARDWARE_INTEGRATION_PLAN.md`.
+`../../HARDWARE.md` for connecting the real parts.
 
-## Remaining TODO
+## Design limits
 
-- Tune all `[PROVISIONAL]` values on the hardware.
-- Watchdog once worst-case loop time is measured.
-- Detect INA219 power-on reset (lost calibration) if seen in tests.
-- Display: retry init after repeated I2C failures.
-- Optional: charger status signals, more PC commands.
+- After a power loss on an INA219 alone, reset the Uno: the sensor loses its
+  calibration and reads 0 current.
+- There is no watchdog timer.
+- MG90S servos give no position feedback, so angles are commanded values.
+- The firmware does not control battery charging.

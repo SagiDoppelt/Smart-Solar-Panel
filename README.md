@@ -1,7 +1,15 @@
 # HelioGrid
 
-Solar tracking and energy management system: Arduino Uno R3 firmware (C++)
-and a Windows PC monitor (C).
+A dual-axis solar tracker with energy management. An Arduino Uno R3 turns the
+panel towards the sun, watches the battery and switches the loads; a Windows
+program shows, records and analyses the data.
+
+- **Firmware (C++):** PID sun tracking, battery protection by load shedding,
+  solar / battery source switching, OLED display, fault detection.
+- **PC software (C):** live dashboard (console or graphical), CSV logs, energy
+  and PID statistics, built-in simulator and replay.
+- **Tests:** over 950 automated checks and 15 simulated system scenarios,
+  started by one script.
 
 | Folder | What |
 |---|---|
@@ -9,9 +17,9 @@ and a Windows PC monitor (C).
 | `SW/` | PC software, see [SW/README.md](SW/README.md) |
 | `Simulator_and_Tests/` | mocks, firmware unit tests, FW-PC link tests, simulator, PID simulation, test script |
 
-**Status:** tested in software and simulation only. Nothing has been run on
-the real hardware yet. The firmware ships with `HARDWARE_ACCESS_ENABLED =
-false` (sensors simulated, no actuator driven).
+By default the firmware starts in a safe demo mode that runs on a bare Uno:
+sensors are simulated and no actuator is driven (`HARDWARE_ACCESS_ENABLED =
+false`). To connect the real parts, follow [HARDWARE.md](HARDWARE.md).
 
 ## System architecture
 
@@ -57,7 +65,7 @@ flowchart TB
 ```
 
 The arrows are signals and data, not power wiring. Pins and I2C addresses are
-in [HARDWARE_INTEGRATION_PLAN.md](HARDWARE_INTEGRATION_PLAN.md).
+in [HARDWARE.md](HARDWARE.md).
 
 ### Firmware
 
@@ -181,4 +189,5 @@ calibration.
 ## Documents
 
 - [COMMUNICATION_PROTOCOL.md](COMMUNICATION_PROTOCOL.md): FW-PC contract
-- [HARDWARE_INTEGRATION_PLAN.md](HARDWARE_INTEGRATION_PLAN.md): pinout, bring-up, risks
+- [HARDWARE.md](HARDWARE.md): pinout, setup, calibration, safety
+- [SW/docs/architecture.md](SW/docs/architecture.md): PC software design

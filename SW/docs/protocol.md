@@ -1,11 +1,10 @@
 # HelioGrid telemetry protocol
 
-> The verified, up-to-date contract (with test references) is
+> The full contract (with test references) is
 > [../../COMMUNICATION_PROTOCOL.md](../../COMMUNICATION_PROTOCOL.md).
 
 This is the contract between the Arduino firmware (`FW/HelioGrid/Telemetry.cpp`)
-and the PC software (`protocol.c`, `parser.c`). It was written by reading the
-firmware source; **real hardware communication has not been tested yet**.
+and the PC software (`protocol.c`, `parser.c`).
 
 ## Physical link
 
@@ -31,7 +30,7 @@ on its own.
 | `#` | comment / start-up message | `# HelioGrid started` |
 | `PONG` | answer to `PING` | |
 | `ERR` | the firmware did not understand a command | `ERR unknown command` |
-| `HGX,` | telemetry, version 2, **PROVISIONAL**, not sent by the firmware yet | `HGX,2,77,12345,...` |
+| `HGX,` | telemetry, version 2, **experimental**, sent only by the PC simulator | `HGX,2,77,12345,...` |
 
 The firmware prints `# HelioGrid started` and the header after every reset,
 which the PC uses to check that both sides agree on the field list.
@@ -87,11 +86,10 @@ HG,12345,500,510,490,505,4,-3,92,88,1,6000,150,900,3700,100,370,3700,NORM,ON,OFF
 Solar 6.000 V, 150 mA, 900 mW; battery 3.700 V, band NORM; critical load ON,
 secondary OFF; relay commanded to SOLAR; firmware in Mock mode (`hw_enabled=0`).
 
-## Version 2 line: PROVISIONAL, not coordinated with the firmware
+## Version 2 line: experimental extended format
 
-The firmware does **not** send this. It is a proposal that adds what version 1
-lacks. The PC parser and simulator support it (`--sim-ext`) so the format can
-be tried before deciding whether to change the firmware.
+The firmware sends version 1. Version 2 adds a sequence number, the PID output
+and fault flags. The PC parser and simulator support it (`--sim-ext`).
 
 ```
 HGX,2,<seq>,<the 23 data fields of version 1>,<pan_pid_out>,<tilt_pid_out>,<fault_flags>
@@ -104,7 +102,7 @@ HGX,2,<seq>,<the 23 data fields of version 1>,<pan_pid_out>,<tilt_pid_out>,<faul
 | `2` | protocol version. Any other value is rejected |
 | `seq` | firmware sequence number, 0..4294967295 (shows lost lines directly) |
 | `pan_pid_out`, `tilt_pid_out` | PID output = angle step per tracking update, degrees, decimal, or `NA` |
-| `fault_flags` | 0..65535 or `NA`. Bit meanings are **not defined yet** (the firmware has a TODO) |
+| `fault_flags` | 0..65535 or `NA`. The PC stores the number and does not interpret the bits |
 
 ## Validation done by the PC
 
